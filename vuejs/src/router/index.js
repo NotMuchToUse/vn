@@ -45,7 +45,7 @@ const routes = [
   {
     path: "/admin",
     component: () => import("@/views/pages/admin/AdminLayout.vue"),
-    meta: { requiresAdmin: true },
+    meta: { requiresAdmin: false },
     children: [
       {
         path: "",
