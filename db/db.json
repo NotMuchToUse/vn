@@ -5,7 +5,7 @@
       "email": "admin@supersports.vn",
       "password": "12345678",
       "name": "Store Admin",
-      "role": "admin"
+      "role": "user"
     },
     {
       "email": "khang123@gmail.com",
