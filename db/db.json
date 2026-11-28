@@ -3,9 +3,16 @@
     {
       "id": 1,
       "email": "admin@supersports.vn",
-      "password": "$2a$10$RumGRscWGnuber2LbAFzH.D9i6zZa2nDPja9fjD.UueX77wAFZd0G",
+      "password": "12345678",
       "name": "Store Admin",
       "role": "admin"
+    },
+    {
+      "email": "khang123@gmail.com",
+      "password": "$2a$10$L7KFsoR0/dUOWnrqwm0n0O3gm8GntmoapIUJLaUbDE2g5TIc3BQOC",
+      "name": "ádsadadas",
+      "role": "admin",
+      "id": 2
     }
   ],
   "categories": [
@@ -841,52 +848,90 @@
       "image": "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=1600"
     }
   },
-  "settings": [{
-    "id": "storefront",
-    "storeName": "SuperSports",
-    "logoPrefix": "SUPER",
-    "logoSuffix": "SPORTS",
-    "announcement": "Miễn phí giao hàng cho đơn hàng từ 1.500.000₫",
-    "footerDescription": "Cửa hàng giày thể thao chính hãng, đồng hành cùng bạn trong mọi bước chạy và hành trình vận động.",
-    "phone": "",
-    "email": "",
-    "address": "",
-    "primaryColor": "#0f172a",
-    "accentColor": "#ccff00",
-    "homeSections": [
-      { "id": "hero", "label": "Banner chính", "enabled": true },
-      { "id": "brandMarquee", "label": "Dải thương hiệu", "enabled": true },
-      { "id": "promoGrid", "label": "Banner ưu đãi", "enabled": true },
-      { "id": "featuredProducts", "label": "Sản phẩm nổi bật", "enabled": true },
-      { "id": "newProducts", "label": "Sản phẩm mới", "enabled": true },
-      { "id": "bestSellerProducts", "label": "Sản phẩm bán chạy", "enabled": true },
-      { "id": "fullBanner", "label": "Banner toàn chiều rộng", "enabled": true },
-      { "id": "categories", "label": "Danh mục", "enabled": true },
-      { "id": "brands", "label": "Thương hiệu", "enabled": true }
-    ],
-    "policies": [
-      {
-        "id": "returns",
-        "title": "Chính sách đổi trả 30 ngày",
-        "content": "Thời hạn đổi trả theo yêu cầu là 30 ngày. Điều kiện áp dụng và quy trình chi tiết cần được cửa hàng xác nhận trước khi công bố."
-      },
-      {
-        "id": "warranty",
-        "title": "Chính sách bảo hành chính hãng",
-        "content": "Thời hạn và điều kiện bảo hành chính hãng chưa được cung cấp. Nội dung chính thức sẽ được cập nhật tại đây."
-      },
-      {
-        "id": "delivery",
-        "title": "Chính sách giao hàng",
-        "content": "Khu vực phục vụ, thời gian giao hàng và phí vận chuyển cần được cửa hàng xác nhận trước khi công bố."
-      },
-      {
-        "id": "privacy",
-        "title": "Điều khoản bảo mật",
-        "content": "Nội dung chính sách bảo mật chính thức chưa được cung cấp. Bản demo hiện lưu một số trạng thái phía trình duyệt và sử dụng json-server local."
-      }
-    ]
-  }],
+  "settings": [
+    {
+      "id": "storefront",
+      "storeName": "SuperSports",
+      "logoPrefix": "SUPER",
+      "logoSuffix": "SPORTS",
+      "announcement": "Miễn phí giao hàng cho đơn hàng từ 1.500.000₫",
+      "footerDescription": "Cửa hàng giày thể thao chính hãng, đồng hành cùng bạn trong mọi bước chạy và hành trình vận động.",
+      "phone": "",
+      "email": "",
+      "address": "",
+      "primaryColor": "#0f172a",
+      "accentColor": "#ccff00",
+      "homeSections": [
+        {
+          "id": "hero",
+          "label": "Banner chính",
+          "enabled": true
+        },
+        {
+          "id": "brandMarquee",
+          "label": "Dải thương hiệu",
+          "enabled": true
+        },
+        {
+          "id": "promoGrid",
+          "label": "Banner ưu đãi",
+          "enabled": true
+        },
+        {
+          "id": "featuredProducts",
+          "label": "Sản phẩm nổi bật",
+          "enabled": true
+        },
+        {
+          "id": "newProducts",
+          "label": "Sản phẩm mới",
+          "enabled": true
+        },
+        {
+          "id": "bestSellerProducts",
+          "label": "Sản phẩm bán chạy",
+          "enabled": true
+        },
+        {
+          "id": "fullBanner",
+          "label": "Banner toàn chiều rộng",
+          "enabled": true
+        },
+        {
+          "id": "categories",
+          "label": "Danh mục",
+          "enabled": true
+        },
+        {
+          "id": "brands",
+          "label": "Thương hiệu",
+          "enabled": true
+        }
+      ],
+      "policies": [
+        {
+          "id": "returns",
+          "title": "Chính sách đổi trả 30 ngày",
+          "content": "Thời hạn đổi trả theo yêu cầu là 30 ngày. Điều kiện áp dụng và quy trình chi tiết cần được cửa hàng xác nhận trước khi công bố."
+        },
+        {
+          "id": "warranty",
+          "title": "Chính sách bảo hành chính hãng",
+          "content": "Thời hạn và điều kiện bảo hành chính hãng chưa được cung cấp. Nội dung chính thức sẽ được cập nhật tại đây."
+        },
+        {
+          "id": "delivery",
+          "title": "Chính sách giao hàng",
+          "content": "Khu vực phục vụ, thời gian giao hàng và phí vận chuyển cần được cửa hàng xác nhận trước khi công bố."
+        },
+        {
+          "id": "privacy",
+          "title": "Điều khoản bảo mật",
+          "content": "Nội dung chính sách bảo mật chính thức chưa được cung cấp. Bản demo hiện lưu một số trạng thái phía trình duyệt và sử dụng json-server local."
+        }
+      ]
+    }
+  ],
   "orders": [
     {
       "items": [
