@@ -1,0 +1,919 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@supersports.vn",
+      "password": "$2a$10$RumGRscWGnuber2LbAFzH.D9i6zZa2nDPja9fjD.UueX77wAFZd0G",
+      "name": "Store Admin",
+      "role": "admin"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "slug": "running",
+      "name": "Giày Chạy Bộ",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+    },
+    {
+      "id": 2,
+      "slug": "football",
+      "name": "Giày Đá Bóng",
+      "image": "https://images.unsplash.com/photo-1511886929837-354d827aae26?w=600"
+    },
+    {
+      "id": 3,
+      "slug": "lifestyle",
+      "name": "Giày Thời Trang",
+      "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600"
+    },
+    {
+      "id": 4,
+      "slug": "other-sports",
+      "name": "Môn Thể Thao Khác",
+      "image": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600"
+    }
+  ],
+  "brands": [
+    {
+      "id": 1,
+      "slug": "nike",
+      "name": "Nike",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg"
+    },
+    {
+      "id": 2,
+      "slug": "adidas",
+      "name": "Adidas",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg"
+    },
+    {
+      "id": 3,
+      "slug": "on-running",
+      "name": "On Running",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/8/8e/On_Running_logo.svg"
+    },
+    {
+      "id": 4,
+      "slug": "puma",
+      "name": "Puma",
+      "logo": "https://upload.wikimedia.org/wikipedia/en/d/da/Puma_complete_logo.svg"
+    },
+    {
+      "id": 5,
+      "slug": "new-balance",
+      "name": "New Balance",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/e/ea/New_Balance_logo.svg"
+    },
+    {
+      "id": 6,
+      "slug": "asics",
+      "name": "ASICS",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Asics_Logo.svg"
+    },
+    {
+      "id": 7,
+      "slug": "under-armour",
+      "name": "Under Armour",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/4/44/Under_armour_logo.svg"
+    },
+    {
+      "id": 8,
+      "slug": "hoka",
+      "name": "Hoka",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/0/07/Hoka_One_One_logo.svg"
+    },
+    {
+      "id": 9,
+      "slug": "skechers",
+      "name": "Skechers",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Skechers_logo.svg"
+    },
+    {
+      "id": 10,
+      "slug": "converse",
+      "name": "Converse",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/3/30/Converse_logo.svg"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "sku": "ON-CLOUDRUNNER-3",
+      "name": "Giày Chạy Bộ Nam On Running Cloudrunner 3",
+      "brandSlug": "on-running",
+      "brandName": "On Running",
+      "categorySlug": "running",
+      "gender": "men",
+      "originalPrice": 4499000,
+      "salePrice": 2761000,
+      "discountPercent": 39,
+      "isFeatured": true,
+      "isNew": true,
+      "isBestSeller": true,
+      "rating": 4.8,
+      "reviewsCount": 24,
+      "description": "Đệm CloudTec êm ái, hỗ trợ ổn định bàn chân cho các cự ly chạy đường dài.",
+      "colors": [
+        {
+          "colorName": "Trắng (White)",
+          "colorCode": "#FFFFFF",
+          "images": [
+            "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800",
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"
+          ]
+        },
+        {
+          "colorName": "Đen (Black)",
+          "colorCode": "#111827",
+          "images": [
+            "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 7",
+          "eu": "40",
+          "cm": "25.0",
+          "stock": 5
+        },
+        {
+          "us": "US 7.5",
+          "eu": "40.5",
+          "cm": "25.5",
+          "stock": 0
+        },
+        {
+          "us": "US 8",
+          "eu": "41",
+          "cm": "26.0",
+          "stock": 12
+        },
+        {
+          "us": "US 8.5",
+          "eu": "42",
+          "cm": "26.5",
+          "stock": 8
+        },
+        {
+          "us": "US 9",
+          "eu": "42.5",
+          "cm": "27.0",
+          "stock": 10
+        },
+        {
+          "us": "US 10",
+          "eu": "44",
+          "cm": "28.0",
+          "stock": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "sku": "NK-PEGASUS-41",
+      "name": "Giày Chạy Bộ Nam Nike Pegasus 41",
+      "brandSlug": "nike",
+      "brandName": "Nike",
+      "categorySlug": "running",
+      "gender": "men",
+      "originalPrice": 3499000,
+      "salePrice": 2799000,
+      "discountPercent": 20,
+      "isFeatured": true,
+      "isNew": false,
+      "isBestSeller": true,
+      "rating": 4.7,
+      "reviewsCount": 86,
+      "description": "Giày chạy bộ hằng ngày với đệm đàn hồi và cảm giác chuyển động linh hoạt.",
+      "colors": [
+        {
+          "colorName": "Đỏ (Red)",
+          "colorCode": "#D71920",
+          "images": [
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 7",
+          "eu": "40",
+          "cm": "25.0",
+          "stock": 4
+        },
+        {
+          "us": "US 8",
+          "eu": "41",
+          "cm": "26.0",
+          "stock": 9
+        },
+        {
+          "us": "US 9",
+          "eu": "42.5",
+          "cm": "27.0",
+          "stock": 6
+        },
+        {
+          "us": "US 10",
+          "eu": "44",
+          "cm": "28.0",
+          "stock": 2
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "sku": "AS-GEL-NIMBUS-27",
+      "name": "Giày Chạy Bộ Nữ ASICS Gel-Nimbus 27",
+      "brandSlug": "asics",
+      "brandName": "ASICS",
+      "categorySlug": "running",
+      "gender": "women",
+      "originalPrice": 4590000,
+      "salePrice": 3890000,
+      "discountPercent": 15,
+      "isFeatured": false,
+      "isNew": true,
+      "isBestSeller": false,
+      "rating": 4.9,
+      "reviewsCount": 31,
+      "description": "Đệm êm nhẹ cho trải nghiệm chạy đường dài thoải mái và ổn định.",
+      "colors": [
+        {
+          "colorName": "Hồng (Pink)",
+          "colorCode": "#E8A6B1",
+          "images": [
+            "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 6",
+          "eu": "37",
+          "cm": "23.0",
+          "stock": 5
+        },
+        {
+          "us": "US 7",
+          "eu": "38",
+          "cm": "24.0",
+          "stock": 8
+        },
+        {
+          "us": "US 8",
+          "eu": "39.5",
+          "cm": "25.0",
+          "stock": 3
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "sku": "HK-CLIFTON-9",
+      "name": "Giày Chạy Bộ Nữ Hoka Clifton 9",
+      "brandSlug": "hoka",
+      "brandName": "Hoka",
+      "categorySlug": "running",
+      "gender": "women",
+      "originalPrice": 3990000,
+      "salePrice": 3190000,
+      "discountPercent": 20,
+      "isFeatured": true,
+      "isNew": false,
+      "isBestSeller": true,
+      "rating": 4.8,
+      "reviewsCount": 19,
+      "description": "Thiết kế nhẹ cùng đế đệm dày hỗ trợ các buổi chạy luyện tập.",
+      "colors": [
+        {
+          "colorName": "Trắng xanh",
+          "colorCode": "#DDE7F0",
+          "images": [
+            "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 6",
+          "eu": "37",
+          "cm": "23.0",
+          "stock": 7
+        },
+        {
+          "us": "US 7",
+          "eu": "38",
+          "cm": "24.0",
+          "stock": 5
+        },
+        {
+          "us": "US 8",
+          "eu": "39.5",
+          "cm": "25.0",
+          "stock": 2
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "sku": "AD-PREDATOR-LEAGUE",
+      "name": "Giày Đá Bóng Nam Adidas Predator League",
+      "brandSlug": "adidas",
+      "brandName": "Adidas",
+      "categorySlug": "football",
+      "gender": "men",
+      "originalPrice": 2890000,
+      "salePrice": 2390000,
+      "discountPercent": 17,
+      "isFeatured": true,
+      "isNew": true,
+      "isBestSeller": false,
+      "rating": 4.6,
+      "reviewsCount": 42,
+      "description": "Giày đá bóng hỗ trợ kiểm soát bóng trên mặt sân cỏ nhân tạo.",
+      "colors": [
+        {
+          "colorName": "Trắng cam",
+          "colorCode": "#F06A35",
+          "images": [
+            "https://images.unsplash.com/photo-1511886929837-354d827aae26?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 7",
+          "eu": "40",
+          "cm": "25.0",
+          "stock": 3
+        },
+        {
+          "us": "US 8",
+          "eu": "41",
+          "cm": "26.0",
+          "stock": 8
+        },
+        {
+          "us": "US 9",
+          "eu": "42.5",
+          "cm": "27.0",
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "sku": "PM-FUTURE-7",
+      "name": "Giày Đá Bóng Nam Puma Future 7 Play",
+      "brandSlug": "puma",
+      "brandName": "Puma",
+      "categorySlug": "football",
+      "gender": "men",
+      "originalPrice": 2190000,
+      "salePrice": 1790000,
+      "discountPercent": 18,
+      "isFeatured": false,
+      "isNew": false,
+      "isBestSeller": true,
+      "rating": 4.5,
+      "reviewsCount": 28,
+      "description": "Phom giày ôm chân giúp linh hoạt trong các pha xử lý bóng.",
+      "colors": [
+        {
+          "colorName": "Đen vàng",
+          "colorCode": "#D8C72C",
+          "images": [
+            "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 7",
+          "eu": "40",
+          "cm": "25.0",
+          "stock": 4
+        },
+        {
+          "us": "US 8",
+          "eu": "41",
+          "cm": "26.0",
+          "stock": 9
+        },
+        {
+          "us": "US 9",
+          "eu": "42.5",
+          "cm": "27.0",
+          "stock": 7
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "sku": "NB-442-ELITE",
+      "name": "Giày Đá Bóng New Balance 442 Elite",
+      "brandSlug": "new-balance",
+      "brandName": "New Balance",
+      "categorySlug": "football",
+      "gender": "men",
+      "originalPrice": 3290000,
+      "salePrice": 2790000,
+      "discountPercent": 15,
+      "isFeatured": false,
+      "isNew": true,
+      "isBestSeller": false,
+      "rating": 4.7,
+      "reviewsCount": 15,
+      "description": "Thiết kế cổ điển kết hợp chất liệu bền bỉ cho các trận đấu.",
+      "colors": [
+        {
+          "colorName": "Đen trắng",
+          "colorCode": "#222222",
+          "images": [
+            "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 8",
+          "eu": "41",
+          "cm": "26.0",
+          "stock": 5
+        },
+        {
+          "us": "US 9",
+          "eu": "42.5",
+          "cm": "27.0",
+          "stock": 4
+        },
+        {
+          "us": "US 10",
+          "eu": "44",
+          "cm": "28.0",
+          "stock": 3
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "sku": "UA-CLUTCHFIT-3",
+      "name": "Giày Đá Bóng Nam Under Armour Clutchfit 3.0",
+      "brandSlug": "under-armour",
+      "brandName": "Under Armour",
+      "categorySlug": "football",
+      "gender": "men",
+      "originalPrice": 2590000,
+      "salePrice": 1990000,
+      "discountPercent": 23,
+      "isFeatured": false,
+      "isNew": false,
+      "isBestSeller": true,
+      "rating": 4.4,
+      "reviewsCount": 21,
+      "description": "Thân giày nhẹ, hỗ trợ cảm giác bóng trong các pha tăng tốc.",
+      "colors": [
+        {
+          "colorName": "Xanh navy",
+          "colorCode": "#17345C",
+          "images": [
+            "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 7",
+          "eu": "40",
+          "cm": "25.0",
+          "stock": 6
+        },
+        {
+          "us": "US 8",
+          "eu": "41",
+          "cm": "26.0",
+          "stock": 5
+        },
+        {
+          "us": "US 9",
+          "eu": "42.5",
+          "cm": "27.0",
+          "stock": 3
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "sku": "CV-CHUCK-70",
+      "name": "Giày Thời Trang Converse Chuck 70 Classic",
+      "brandSlug": "converse",
+      "brandName": "Converse",
+      "categorySlug": "lifestyle",
+      "gender": "unisex",
+      "originalPrice": 2100000,
+      "salePrice": 1890000,
+      "discountPercent": 10,
+      "isFeatured": true,
+      "isNew": false,
+      "isBestSeller": true,
+      "rating": 4.8,
+      "reviewsCount": 120,
+      "description": "Phom dáng cổ điển dễ phối đồ cho phong cách thường ngày.",
+      "colors": [
+        {
+          "colorName": "Đen (Black)",
+          "colorCode": "#111111",
+          "images": [
+            "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 5",
+          "eu": "36",
+          "cm": "22.5",
+          "stock": 6
+        },
+        {
+          "us": "US 7",
+          "eu": "40",
+          "cm": "25.0",
+          "stock": 10
+        },
+        {
+          "us": "US 9",
+          "eu": "42.5",
+          "cm": "27.0",
+          "stock": 4
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "sku": "SK-SUMMITS-FAST",
+      "name": "Giày Thời Trang Nữ Skechers Summits",
+      "brandSlug": "skechers",
+      "brandName": "Skechers",
+      "categorySlug": "lifestyle",
+      "gender": "women",
+      "originalPrice": 1890000,
+      "salePrice": 1490000,
+      "discountPercent": 21,
+      "isFeatured": false,
+      "isNew": true,
+      "isBestSeller": false,
+      "rating": 4.6,
+      "reviewsCount": 34,
+      "description": "Giày nhẹ, đế êm phù hợp cho việc đi lại hằng ngày.",
+      "colors": [
+        {
+          "colorName": "Trắng",
+          "colorCode": "#F7F7F7",
+          "images": [
+            "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 6",
+          "eu": "37",
+          "cm": "23.0",
+          "stock": 5
+        },
+        {
+          "us": "US 7",
+          "eu": "38",
+          "cm": "24.0",
+          "stock": 8
+        },
+        {
+          "us": "US 8",
+          "eu": "39.5",
+          "cm": "25.0",
+          "stock": 2
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "sku": "NK-AIR-FORCE-1",
+      "name": "Giày Thời Trang Nam Nike Air Force 1 '07",
+      "brandSlug": "nike",
+      "brandName": "Nike",
+      "categorySlug": "lifestyle",
+      "gender": "men",
+      "originalPrice": 2929000,
+      "salePrice": 2499000,
+      "discountPercent": 15,
+      "isFeatured": true,
+      "isNew": false,
+      "isBestSeller": true,
+      "rating": 4.9,
+      "reviewsCount": 205,
+      "description": "Thiết kế biểu tượng với đệm êm và phong cách linh hoạt.",
+      "colors": [
+        {
+          "colorName": "Trắng",
+          "colorCode": "#FFFFFF",
+          "images": [
+            "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 7",
+          "eu": "40",
+          "cm": "25.0",
+          "stock": 5
+        },
+        {
+          "us": "US 8",
+          "eu": "41",
+          "cm": "26.0",
+          "stock": 12
+        },
+        {
+          "us": "US 9",
+          "eu": "42.5",
+          "cm": "27.0",
+          "stock": 7
+        },
+        {
+          "us": "US 10",
+          "eu": "44",
+          "cm": "28.0",
+          "stock": 3
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "sku": "AD-ULTRABOOST-5",
+      "name": "Giày Thời Trang Nữ Adidas Ultraboost 5",
+      "brandSlug": "adidas",
+      "brandName": "Adidas",
+      "categorySlug": "lifestyle",
+      "gender": "women",
+      "originalPrice": 4590000,
+      "salePrice": 3590000,
+      "discountPercent": 22,
+      "isFeatured": false,
+      "isNew": true,
+      "isBestSeller": false,
+      "rating": 4.7,
+      "reviewsCount": 48,
+      "description": "Đệm đàn hồi kết hợp thân giày thoáng khí cho ngày dài năng động.",
+      "colors": [
+        {
+          "colorName": "Kem",
+          "colorCode": "#E7E1D2",
+          "images": [
+            "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 6",
+          "eu": "37",
+          "cm": "23.0",
+          "stock": 4
+        },
+        {
+          "us": "US 7",
+          "eu": "38",
+          "cm": "24.0",
+          "stock": 9
+        },
+        {
+          "us": "US 8",
+          "eu": "39.5",
+          "cm": "25.0",
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "sku": "PM-CA-PRO",
+      "name": "Giày Thời Trang Puma CA Pro Classic",
+      "brandSlug": "puma",
+      "brandName": "Puma",
+      "categorySlug": "lifestyle",
+      "gender": "unisex",
+      "originalPrice": 2390000,
+      "salePrice": 1990000,
+      "discountPercent": 17,
+      "isFeatured": false,
+      "isNew": false,
+      "isBestSeller": true,
+      "rating": 4.5,
+      "reviewsCount": 37,
+      "description": "Giày phong cách court cổ điển với phần đế bền chắc.",
+      "colors": [
+        {
+          "colorName": "Trắng xanh",
+          "colorCode": "#DDE8E4",
+          "images": [
+            "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 6",
+          "eu": "38",
+          "cm": "24.0",
+          "stock": 4
+        },
+        {
+          "us": "US 8",
+          "eu": "41",
+          "cm": "26.0",
+          "stock": 7
+        },
+        {
+          "us": "US 10",
+          "eu": "44",
+          "cm": "28.0",
+          "stock": 3
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "sku": "AS-COURT-FF-3",
+      "name": "Giày Tennis ASICS Court FF 3",
+      "brandSlug": "asics",
+      "brandName": "ASICS",
+      "categorySlug": "other-sports",
+      "gender": "unisex",
+      "originalPrice": 4290000,
+      "salePrice": 3690000,
+      "discountPercent": 14,
+      "isFeatured": true,
+      "isNew": true,
+      "isBestSeller": false,
+      "rating": 4.8,
+      "reviewsCount": 17,
+      "description": "Đế ngoài bám sân và cấu trúc hỗ trợ chuyển hướng khi chơi tennis.",
+      "colors": [
+        {
+          "colorName": "Trắng xanh",
+          "colorCode": "#B9D2D1",
+          "images": [
+            "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=800"
+          ]
+        }
+      ],
+      "sizes": [
+        {
+          "us": "US 6",
+          "eu": "38",
+          "cm": "24.0",
+          "stock": 4
+        },
+        {
+          "us": "US 8",
+          "eu": "41",
+          "cm": "26.0",
+          "stock": 8
+        },
+        {
+          "us": "US 10",
+          "eu": "44",
+          "cm": "28.0",
+          "stock": 3
+        }
+      ]
+    }
+  ],
+  "banners": {
+    "heroSlides": [
+      {
+        "id": 1,
+        "title": "PEGASUS PLUS 2",
+        "subtitle": "EVERY. DAY. SPEED.",
+        "ctaText": "MUA NGAY",
+        "link": "/products?category=running",
+        "image": "https://images.unsplash.com/photo-1556906781-9a412961c28c?w=1600"
+      },
+      {
+        "id": 2,
+        "title": "BỘ SƯU TẬP ĐÁ BÓNG PRO",
+        "subtitle": "BỨT TỐC TRÊN MỌI MẶT SÂN",
+        "ctaText": "KHÁM PHÁ NGAY",
+        "link": "/products?category=football",
+        "image": "https://images.unsplash.com/photo-1511886929837-354d827aae26?w=1600"
+      }
+    ],
+    "promoGrid": [
+      {
+        "id": 1,
+        "title": "GIẢM ĐẾN 50% GIÀY CHẠY BỘ",
+        "link": "/products?category=running",
+        "image": "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=800"
+      },
+      {
+        "id": 2,
+        "title": "SNEAKER THỜI TRANG MỚI NHẤT",
+        "link": "/products?category=lifestyle",
+        "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800"
+      },
+      {
+        "id": 3,
+        "title": "ƯU ĐÃI ĐỘC QUYỀN NIKE & ADIDAS",
+        "link": "/products?brand=nike",
+        "image": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=800"
+      }
+    ],
+    "fullBanner": {
+      "title": "BLACK FRIDAY - SĂN GIÀY HIỆU GIÁ ĐẶC BIỆT",
+      "subtitle": "Ưu đãi lên đến 50% cho toàn bộ dòng giày thể thao chính hãng",
+      "ctaText": "XEM TẤT CẢ ƯU ĐÃI",
+      "link": "/products",
+      "image": "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=1600"
+    }
+  },
+  "settings": [{
+    "id": "storefront",
+    "storeName": "SuperSports",
+    "logoPrefix": "SUPER",
+    "logoSuffix": "SPORTS",
+    "announcement": "Miễn phí giao hàng cho đơn hàng từ 1.500.000₫",
+    "footerDescription": "Cửa hàng giày thể thao chính hãng, đồng hành cùng bạn trong mọi bước chạy và hành trình vận động.",
+    "phone": "",
+    "email": "",
+    "address": "",
+    "primaryColor": "#0f172a",
+    "accentColor": "#ccff00",
+    "homeSections": [
+      { "id": "hero", "label": "Banner chính", "enabled": true },
+      { "id": "brandMarquee", "label": "Dải thương hiệu", "enabled": true },
+      { "id": "promoGrid", "label": "Banner ưu đãi", "enabled": true },
+      { "id": "featuredProducts", "label": "Sản phẩm nổi bật", "enabled": true },
+      { "id": "newProducts", "label": "Sản phẩm mới", "enabled": true },
+      { "id": "bestSellerProducts", "label": "Sản phẩm bán chạy", "enabled": true },
+      { "id": "fullBanner", "label": "Banner toàn chiều rộng", "enabled": true },
+      { "id": "categories", "label": "Danh mục", "enabled": true },
+      { "id": "brands", "label": "Thương hiệu", "enabled": true }
+    ],
+    "policies": [
+      {
+        "id": "returns",
+        "title": "Chính sách đổi trả 30 ngày",
+        "content": "Thời hạn đổi trả theo yêu cầu là 30 ngày. Điều kiện áp dụng và quy trình chi tiết cần được cửa hàng xác nhận trước khi công bố."
+      },
+      {
+        "id": "warranty",
+        "title": "Chính sách bảo hành chính hãng",
+        "content": "Thời hạn và điều kiện bảo hành chính hãng chưa được cung cấp. Nội dung chính thức sẽ được cập nhật tại đây."
+      },
+      {
+        "id": "delivery",
+        "title": "Chính sách giao hàng",
+        "content": "Khu vực phục vụ, thời gian giao hàng và phí vận chuyển cần được cửa hàng xác nhận trước khi công bố."
+      },
+      {
+        "id": "privacy",
+        "title": "Điều khoản bảo mật",
+        "content": "Nội dung chính sách bảo mật chính thức chưa được cung cấp. Bản demo hiện lưu một số trạng thái phía trình duyệt và sử dụng json-server local."
+      }
+    ]
+  }],
+  "orders": [
+    {
+      "items": [
+        {
+          "productId": 1,
+          "sku": "ON-CLOUDRUNNER-3",
+          "name": "Giày Chạy Bộ Nam On Running Cloudrunner 3",
+          "brandName": "On Running",
+          "salePrice": 2761000,
+          "colorName": "Trắng (White)",
+          "colorCode": "#FFFFFF",
+          "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=800",
+          "size": {
+            "us": "US 7",
+            "eu": "40",
+            "cm": "25.0"
+          },
+          "stock": 5,
+          "quantity": 1
+        }
+      ],
+      "total": 2761000,
+      "shippingAddress": "ádadadasda",
+      "userId": 1,
+      "status": "pending",
+      "createdAt": "2026-11-21T11:54:03.470Z",
+      "id": 1
+    }
+  ]
+}
