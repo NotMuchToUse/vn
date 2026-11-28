@@ -5,13 +5,13 @@
       "email": "admin@supersports.vn",
       "password": "$2a$10$RumGRscWGnuber2LbAFzH.D9i6zZa2nDPja9fjD.UueX77wAFZd0G",
       "name": "Store Admin",
-      "role": "admin"
+      "role": "user"
     },
     {
       "email": "khang123@gmail.com",
       "password": "$2a$10$L7KFsoR0/dUOWnrqwm0n0O3gm8GntmoapIUJLaUbDE2g5TIc3BQOC",
       "name": "ádsadadas",
-      "role": "user",
+      "role": "admin",
       "id": 2
     }
   ],
