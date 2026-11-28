@@ -11,8 +11,15 @@
       "email": "khang123@gmail.com",
       "password": "$2a$10$L7KFsoR0/dUOWnrqwm0n0O3gm8GntmoapIUJLaUbDE2g5TIc3BQOC",
       "name": "ádsadadas",
-      "role": "admin",
+      "role": "user",
       "id": 2
+    },
+    {
+      "email": "nguyenvana123@gmail.com",
+      "password": "$2a$10$AqqQGs9uUxLbFFJ3AqDxGuoRcEbIjBtU31pfSXDysUZd57LL7mp16",
+      "name": "Nguyễn Văn A",
+      "role": "admin",
+      "id": 3
     }
   ],
   "categories": [
