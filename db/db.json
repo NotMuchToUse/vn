@@ -3,9 +3,9 @@
     {
       "id": 1,
       "email": "admin@supersports.vn",
-      "password": "12345678",
+      "password": "$2a$10$RumGRscWGnuber2LbAFzH.D9i6zZa2nDPja9fjD.UueX77wAFZd0G",
       "name": "Store Admin",
-      "role": "user"
+      "role": "admin"
     },
     {
       "email": "khang123@gmail.com",
@@ -13,20 +13,6 @@
       "name": "ádsadadas",
       "role": "user",
       "id": 2
-    },
-    {
-      "email": "nguyenvana123@gmail.com",
-      "password": "$2a$10$AqqQGs9uUxLbFFJ3AqDxGuoRcEbIjBtU31pfSXDysUZd57LL7mp16",
-      "name": "Nguyễn Văn A",
-      "role": "user",
-      "id": 3
-    },
-    {
-      "email": "nguyenvanb123@gmail.com",
-      "password": "1234567890",
-      "name": "Nguyễn Văn B",
-      "role": "admin",
-      "id": 4
     }
   ],
   "categories": [
