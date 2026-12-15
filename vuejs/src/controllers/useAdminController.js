@@ -1,11 +1,19 @@
 import { computed, onMounted, ref, toRaw, watch } from "vue";
 import {
+  aggregateSizesFromColors,
   createProduct,
   deleteProduct,
   getProducts,
   updateProduct,
 } from "@/models/ProductModel.js";
 import { getBrands, getCategories } from "@/models/CategoryModel.js";
+
+const DEFAULT_SIZE_TEMPLATE = [
+  { us: "US 7", eu: "40", cm: "25.0", stock: 5 },
+  { us: "US 8", eu: "41", cm: "26.0", stock: 8 },
+  { us: "US 9", eu: "42.5", cm: "27.0", stock: 6 },
+  { us: "US 10", eu: "44", cm: "28.0", stock: 4 },
+];
 
 const EMPTY_PRODUCT = {
   sku: "",
@@ -16,7 +24,7 @@ const EMPTY_PRODUCT = {
   gender: "unisex",
   originalPrice: 0,
   salePrice: 0,
-  rating: 0,
+  rating: 4.8,
   reviewsCount: 0,
   description: "",
   isFeatured: false,
@@ -25,6 +33,8 @@ const EMPTY_PRODUCT = {
   colors: [],
   sizes: [],
 };
+
+const cloneData = (value) => JSON.parse(JSON.stringify(value));
 
 export function useAdminController() {
   const products = ref([]);
@@ -42,7 +52,19 @@ export function useAdminController() {
   const errorMessage = ref("");
   const editorOpen = ref(false);
   const editingProductId = ref(null);
-  const productForm = ref({ ...EMPTY_PRODUCT });
+  const productForm = ref(cloneData(EMPTY_PRODUCT));
+
+  const computedFormTotalStock = computed(() =>
+    (productForm.value.colors ?? []).reduce(
+      (sum, color) =>
+        sum +
+        (color.sizes ?? []).reduce(
+          (cSum, s) => cSum + Math.max(0, Number(s.stock) || 0),
+          0,
+        ),
+      0,
+    ),
+  );
 
   const filteredProducts = computed(() => {
     const query = searchQuery.value.trim().toLocaleLowerCase("vi");
@@ -110,13 +132,32 @@ export function useAdminController() {
 
   function openCreateForm() {
     editingProductId.value = null;
-    productForm.value = structuredClone(EMPTY_PRODUCT);
+    productForm.value = cloneData({
+      ...EMPTY_PRODUCT,
+      colors: [
+        {
+          colorName: "Đen (Black)",
+          colorCode: "#111827",
+          images: [""],
+          sizes: cloneData(DEFAULT_SIZE_TEMPLATE),
+        },
+      ],
+    });
     editorOpen.value = true;
   }
 
   function openEditForm(product) {
     editingProductId.value = product.id;
-    productForm.value = structuredClone(toRaw(product));
+    const cloned = cloneData(toRaw(product));
+    cloned.colors = (cloned.colors ?? []).map((color) => ({
+      ...color,
+      images: color.images?.length ? color.images : [""],
+      sizes:
+        color.sizes?.length > 0
+          ? color.sizes
+          : cloneData(cloned.sizes?.length ? cloned.sizes : DEFAULT_SIZE_TEMPLATE),
+    }));
+    productForm.value = cloned;
     editorOpen.value = true;
   }
 
@@ -129,8 +170,9 @@ export function useAdminController() {
   function addColor() {
     productForm.value.colors.push({
       colorName: "",
-      colorCode: "#000000",
+      colorCode: "#111827",
       images: [""],
+      sizes: cloneData(DEFAULT_SIZE_TEMPLATE),
     });
   }
 
@@ -138,8 +180,8 @@ export function useAdminController() {
     productForm.value.colors.splice(index, 1);
   }
 
-  function addSize() {
-    productForm.value.sizes.push({
+  function addColorSize(colorIndex) {
+    productForm.value.colors[colorIndex].sizes.push({
       us: "",
       eu: "",
       cm: "",
@@ -147,14 +189,45 @@ export function useAdminController() {
     });
   }
 
-  function removeSize(index) {
-    productForm.value.sizes.splice(index, 1);
+  function removeColorSize(colorIndex, sizeIndex) {
+    productForm.value.colors[colorIndex].sizes.splice(sizeIndex, 1);
+  }
+
+  function applyStandardSizes(colorIndex) {
+    productForm.value.colors[colorIndex].sizes = cloneData(DEFAULT_SIZE_TEMPLATE);
   }
 
   async function saveProduct() {
     errorMessage.value = "";
+    if (!productForm.value.colors.length) {
+      errorMessage.value = "Vui lòng thêm ít nhất 1 màu sắc và kích cỡ tồn kho.";
+      return false;
+    }
+
     isSaving.value = true;
     try {
+      const normalizedColors = productForm.value.colors.map((color) => {
+        const cleanSizes = (color.sizes ?? [])
+          .filter((s) => s.us || s.eu)
+          .map((size) => ({
+            us: String(size.us || "").trim(),
+            eu: String(size.eu || "").trim(),
+            cm: String(size.cm || "").trim(),
+            stock: Math.max(0, Number(size.stock) || 0),
+          }));
+        const colorStock = cleanSizes.reduce((sum, s) => sum + s.stock, 0);
+        return {
+          colorName: color.colorName.trim(),
+          colorCode: color.colorCode || "#111827",
+          images: (color.images ?? []).filter(Boolean),
+          sizes: cleanSizes,
+          totalStock: colorStock,
+        };
+      });
+
+      const aggregatedSizes = aggregateSizesFromColors(normalizedColors, []);
+      const totalStock = aggregatedSizes.reduce((sum, s) => sum + s.stock, 0);
+
       const payload = {
         ...productForm.value,
         originalPrice: Number(productForm.value.originalPrice),
@@ -168,14 +241,9 @@ export function useAdminController() {
                   100,
               )
             : 0,
-        colors: productForm.value.colors.map((color) => ({
-          ...color,
-          images: color.images.filter(Boolean),
-        })),
-        sizes: productForm.value.sizes.map((size) => ({
-          ...size,
-          stock: Number(size.stock),
-        })),
+        colors: normalizedColors,
+        sizes: aggregatedSizes,
+        totalStock,
       };
 
       if (editingProductId.value === null) {
@@ -215,9 +283,11 @@ export function useAdminController() {
 
   return {
     addColor,
-    addSize,
+    addColorSize,
+    applyStandardSizes,
     brands,
     categories,
+    computedFormTotalStock,
     currentPage,
     editorOpen,
     errorMessage,
@@ -231,8 +301,8 @@ export function useAdminController() {
     pageCount,
     pageSize,
     removeColor,
+    removeColorSize,
     removeProduct,
-    removeSize,
     selectBrand,
     saveProduct,
     searchQuery,

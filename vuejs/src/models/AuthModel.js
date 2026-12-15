@@ -35,6 +35,20 @@ export async function register({ email, password, name }) {
   return saveSession(session);
 }
 
+export async function updateCurrentUserProfile(updates) {
+  if (!currentUser.value?.id) {
+    throw new Error("Bạn chưa đăng nhập.");
+  }
+  const updated = await httpClient.patch(
+    `users/${encodeURIComponent(currentUser.value.id)}`,
+    updates,
+  );
+  const { password, ...safeUser } = updated;
+  currentUser.value = { ...currentUser.value, ...safeUser };
+  localStorage.setItem(USER_KEY, JSON.stringify(currentUser.value));
+  return currentUser.value;
+}
+
 export function logout() {
   accessToken.value = null;
   currentUser.value = null;

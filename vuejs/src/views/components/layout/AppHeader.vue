@@ -1,7 +1,8 @@
 <script setup>
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import {
   ChevronDown,
+  LayoutDashboard,
   Menu,
   Search,
   ShoppingBag,
@@ -15,11 +16,12 @@ import {
   DropdownMenuTrigger,
 } from "reka-ui";
 import { RouterLink } from "vue-router";
-import { getCurrentUser, isAuthenticated } from "@/models/AuthModel.js";
+import { getCurrentUser, isAdmin, isAuthenticated } from "@/models/AuthModel.js";
 import { getCartItems } from "@/models/CartModel.js";
 import { useAuthController } from "@/controllers/useAuthController.js";
 import { useCatalogNavigationController } from "@/controllers/useCatalogNavigationController.js";
 import { useStorefrontSettingsController } from "@/controllers/useStorefrontSettingsController.js";
+import UserDashboardModal from "@/views/components/layout/UserDashboardModal.vue";
 
 const user = getCurrentUser();
 const cartItems = getCartItems();
@@ -29,8 +31,24 @@ const cartCount = computed(() =>
   cartItems.value.reduce((total, item) => total + item.quantity, 0),
 );
 const isLoggedIn = computed(() => isAuthenticated());
+const isAdminUser = computed(() => isAdmin());
 const { signOut } = useAuthController();
 
+const userDashboardOpen = ref(false);
+const mobileMenuRef = ref(null);
+
+function closeMobileMenu() {
+  if (mobileMenuRef.value) {
+    mobileMenuRef.value.open = false;
+  }
+}
+
+function openUserDashboard() {
+  closeMobileMenu();
+  if (!isAdminUser.value) {
+    userDashboardOpen.value = true;
+  }
+}
 </script>
 
 <template>
@@ -114,7 +132,7 @@ const { signOut } = useAuthController();
           </ul>
         </nav>
 
-        <div class="order-2 flex shrink-0 items-center gap-1 sm:gap-1 lg:order-3 xl:gap-2">
+        <div class="order-2 flex shrink-0 items-center gap-1 lg:order-3 xl:gap-2">
           <RouterLink
             to="/products"
             class="header-icon-button hidden sm:inline-flex"
@@ -136,14 +154,19 @@ const { signOut } = useAuthController();
             <DropdownMenuTrigger as-child>
               <button class="header-account-button" type="button" aria-label="Tài khoản">
                 <UserRound class="size-[17px]" />
-                <span class="hidden max-w-24 truncate xl:inline">{{ user.name }}</span>
+                <span class="hidden max-w-28 truncate xl:inline">{{ user.name }}</span>
                 <ChevronDown class="hidden size-3.5 xl:inline" />
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuPortal>
-              <DropdownMenuContent align="end" class="z-50 min-w-48 rounded-md border border-slate-200 bg-white p-1.5 shadow-xl">
-                <DropdownMenuItem v-if="user.role === 'admin'" as-child class="account-menu-item">
-                  <RouterLink to="/admin/products">Quản trị sản phẩm</RouterLink>
+              <DropdownMenuContent align="end" class="z-50 min-w-52 rounded-md border border-slate-200 bg-white p-1.5 shadow-xl">
+                <DropdownMenuItem v-if="isAdminUser" as-child class="account-menu-item font-semibold">
+                  <RouterLink to="/admin/dashboard" class="flex items-center gap-2">
+                    <LayoutDashboard class="size-4" /> Bảng điều khiển Admin
+                  </RouterLink>
+                </DropdownMenuItem>
+                <DropdownMenuItem v-else class="account-menu-item font-semibold" @select="openUserDashboard">
+                  Tài khoản & Đơn hàng
                 </DropdownMenuItem>
                 <DropdownMenuItem class="account-menu-item text-red-600" @select="signOut">
                   Đăng xuất
@@ -160,37 +183,44 @@ const { signOut } = useAuthController();
             </RouterLink>
           </div>
 
-          <details class="relative lg:hidden">
+          <details ref="mobileMenuRef" class="relative lg:hidden">
             <summary class="header-icon-button list-none" aria-label="Mở menu">
               <Menu class="size-5" />
             </summary>
             <nav class="absolute right-0 top-12 z-50 flex max-h-[calc(100vh-7rem)] w-64 flex-col overflow-y-auto border border-slate-200 bg-white p-2 shadow-xl">
-              <RouterLink to="/" class="mobile-nav-link">Trang chủ</RouterLink>
-              <RouterLink v-for="sport in sports" :key="sport.slug" :to="`/products?category=${sport.slug}`" class="mobile-nav-link">
+              <RouterLink to="/" class="mobile-nav-link" @click="closeMobileMenu">Trang chủ</RouterLink>
+              <RouterLink v-for="sport in sports" :key="sport.slug" :to="`/products?category=${sport.slug}`" class="mobile-nav-link" @click="closeMobileMenu">
                 {{ sport.label }}
               </RouterLink>
               <span class="px-3 pb-1 pt-3 text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">Thương hiệu</span>
-              <RouterLink v-for="brand in brands" :key="brand.slug" :to="`/products?brand=${brand.slug}`" class="mobile-nav-link">
+              <RouterLink v-for="brand in brands" :key="brand.slug" :to="`/products?brand=${brand.slug}`" class="mobile-nav-link" @click="closeMobileMenu">
                 {{ brand.label }}
               </RouterLink>
               <span class="px-3 pb-1 pt-3 text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">Giới tính</span>
-              <RouterLink to="/products?gender=men" class="mobile-nav-link">Nam</RouterLink>
-              <RouterLink to="/products?gender=women" class="mobile-nav-link">Nữ</RouterLink>
-              <RouterLink to="/policies" class="mobile-nav-link">Chính sách</RouterLink>
-              <RouterLink to="/contact" class="mobile-nav-link">Liên hệ</RouterLink>
+              <RouterLink to="/products?gender=men" class="mobile-nav-link" @click="closeMobileMenu">Nam</RouterLink>
+              <RouterLink to="/products?gender=women" class="mobile-nav-link" @click="closeMobileMenu">Nữ</RouterLink>
+              <RouterLink to="/policies" class="mobile-nav-link" @click="closeMobileMenu">Chính sách</RouterLink>
+              <RouterLink to="/contact" class="mobile-nav-link" @click="closeMobileMenu">Liên hệ</RouterLink>
               <template v-if="!isLoggedIn">
-                <RouterLink to="/login" class="mobile-nav-link">Đăng nhập</RouterLink>
-                <RouterLink to="/register" class="mobile-nav-link">Đăng ký</RouterLink>
+                <RouterLink to="/login" class="mobile-nav-link" @click="closeMobileMenu">Đăng nhập</RouterLink>
+                <RouterLink to="/register" class="mobile-nav-link" @click="closeMobileMenu">Đăng ký</RouterLink>
               </template>
               <template v-else>
-                <RouterLink v-if="user.role === 'admin'" to="/admin/products" class="mobile-nav-link">Quản trị sản phẩm</RouterLink>
-                <button class="mobile-nav-link text-left" type="button" @click="signOut">Đăng xuất</button>
+                <RouterLink v-if="isAdminUser" to="/admin/dashboard" class="mobile-nav-link font-bold" @click="closeMobileMenu">
+                  Bảng điều khiển Admin
+                </RouterLink>
+                <button v-else class="mobile-nav-link text-left font-bold text-slate-900" type="button" @click="openUserDashboard">
+                  Tài khoản & Đơn hàng
+                </button>
+                <button class="mobile-nav-link text-left text-red-600" type="button" @click="closeMobileMenu(); signOut()">Đăng xuất</button>
               </template>
             </nav>
           </details>
         </div>
       </div>
     </header>
+
+    <UserDashboardModal v-if="isLoggedIn && !isAdminUser" v-model:open="userDashboardOpen" />
   </div>
 </template>
 

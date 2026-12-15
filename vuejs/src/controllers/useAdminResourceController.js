@@ -6,7 +6,7 @@ import {
   getAdminResource,
   updateAdminResource,
 } from "@/models/AdminModel.js";
-import { getProducts } from "@/models/ProductModel.js";
+import { adjustProductStockForOrder, getProducts } from "@/models/ProductModel.js";
 
 const EMPTY_RESOURCE = {
   categories: { name: "", slug: "", image: "" },
@@ -135,6 +135,7 @@ export function useAdminResourceController(resource) {
         resource === "orders"
           ? { status: form.value.status }
           : { ...form.value };
+
       if (
         editingId.value !== null &&
         ["categories", "brands"].includes(resource)
@@ -152,6 +153,17 @@ export function useAdminResourceController(resource) {
           );
         }
       }
+
+      if (resource === "orders" && recordBeingEdited.value) {
+        const prevStatus = recordBeingEdited.value.status;
+        const nextStatus = payload.status;
+        if (prevStatus !== "cancelled" && nextStatus === "cancelled") {
+          await adjustProductStockForOrder(recordBeingEdited.value.items ?? [], 1);
+        } else if (prevStatus === "cancelled" && nextStatus !== "cancelled") {
+          await adjustProductStockForOrder(recordBeingEdited.value.items ?? [], -1);
+        }
+      }
+
       if (resource === "users" && editingId.value !== null) {
         delete payload.password;
       }

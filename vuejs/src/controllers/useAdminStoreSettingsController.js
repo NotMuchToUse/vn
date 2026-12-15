@@ -29,8 +29,11 @@ const defaultPolicyItems = [
   },
 ];
 
+const cloneData = (value) => JSON.parse(JSON.stringify(value));
+
 export function useAdminStoreSettingsController() {
-  const { loadSettings, settings } = useStorefrontSettingsController();
+  const { loadSettings, settings: liveSettings } = useStorefrontSettingsController();
+  const settings = ref(cloneData(toRaw(liveSettings.value)));
   const banners = ref(null);
   const policyItems = ref([]);
   const isLoading = ref(true);
@@ -47,11 +50,12 @@ export function useAdminStoreSettingsController() {
         loadSettings({ force: true }),
         getEditableBanners(),
       ]);
-      settings.value = { ...settings.value, ...storeSettings };
-      policyItems.value = structuredClone(
+      liveSettings.value = { ...liveSettings.value, ...storeSettings };
+      settings.value = cloneData(toRaw(liveSettings.value));
+      policyItems.value = cloneData(
         toRaw(storeSettings.policies?.length ? storeSettings.policies : defaultPolicyItems),
       );
-      banners.value = structuredClone({
+      banners.value = cloneData({
         ...bannerData,
         heroSlides: bannerData.heroSlides ?? [],
         promoGrid: bannerData.promoGrid ?? [],
@@ -130,13 +134,14 @@ export function useAdminStoreSettingsController() {
     try {
       const settingsPayload = {
         ...toRaw(settings.value),
-        policies: structuredClone(toRaw(policyItems.value)),
+        policies: cloneData(toRaw(policyItems.value)),
       };
       const [savedSettings, savedBanners] = await Promise.all([
         updateStoreSettings(settingsPayload),
         updateEditableBanners(toRaw(banners.value)),
       ]);
-      settings.value = { ...settings.value, ...savedSettings };
+      liveSettings.value = { ...liveSettings.value, ...savedSettings };
+      settings.value = cloneData(toRaw(liveSettings.value));
       banners.value = savedBanners;
       successMessage.value = "Đã lưu cài đặt và nội dung trang.";
       return true;

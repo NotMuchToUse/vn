@@ -2,7 +2,7 @@ import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { getBrands, getCategories } from "@/models/CategoryModel.js";
 import { getProductById, getProducts } from "@/models/ProductModel.js";
-import { addToCart } from "@/models/CartModel.js";
+import { addToCart, getCartItems } from "@/models/CartModel.js";
 
 export function useProductController() {
   const route = useRoute();
@@ -187,6 +187,7 @@ export function useProductController() {
 
 export function useProductDetailController() {
   const route = useRoute();
+  const cartItems = getCartItems();
   const product = ref(null);
   const selectedColorIndex = ref(0);
   const selectedImageIndex = ref(0);
@@ -200,21 +201,41 @@ export function useProductDetailController() {
   const selectedColor = computed(
     () => product.value?.colors?.[selectedColorIndex.value] ?? null,
   );
+  const availableSizes = computed(
+    () => selectedColor.value?.sizes ?? product.value?.sizes ?? [],
+  );
   const selectedImages = computed(() => selectedColor.value?.images ?? []);
   const selectedImage = computed(
     () => selectedImages.value[selectedImageIndex.value] ?? "",
   );
+  const maxAddableQuantity = computed(() => {
+    if (!product.value || !selectedColor.value || !selectedSize.value) return 1;
+    const inCart = cartItems.value.find(
+      (item) =>
+        item.productId === product.value.id &&
+        item.colorCode === selectedColor.value.colorCode &&
+        item.size.us === selectedSize.value.us &&
+        item.size.eu === selectedSize.value.eu,
+    );
+    return Math.max(0, selectedSize.value.stock - (inCart?.quantity ?? 0));
+  });
 
   async function loadProduct(id) {
     isLoading.value = true;
     loadError.value = "";
     product.value = null;
+    selectedColorIndex.value = 0;
+    selectedImageIndex.value = 0;
     selectedSize.value = null;
+    quantity.value = 1;
 
     try {
       product.value = await getProductById(id);
       if (!product.value) {
         loadError.value = "Không tìm thấy sản phẩm.";
+      } else {
+        const firstAvailable = availableSizes.value.find((s) => s.stock > 0);
+        if (firstAvailable) selectedSize.value = firstAvailable;
       }
     } catch (error) {
       loadError.value =
@@ -227,6 +248,16 @@ export function useProductDetailController() {
   function selectColor(index) {
     selectedColorIndex.value = index;
     selectedImageIndex.value = 0;
+    actionError.value = "";
+    addedToCart.value = false;
+
+    const currentUs = selectedSize.value?.us;
+    const matchedSize = availableSizes.value.find(
+      (s) => s.us === currentUs && s.stock > 0,
+    );
+    selectedSize.value =
+      matchedSize ?? availableSizes.value.find((s) => s.stock > 0) ?? null;
+    quantity.value = 1;
   }
 
   function addProductToCart() {
@@ -241,6 +272,7 @@ export function useProductDetailController() {
     try {
       addToCart(product.value, selectedColor.value, selectedSize.value, quantity.value);
       addedToCart.value = true;
+      quantity.value = 1;
     } catch (error) {
       actionError.value =
         error instanceof Error ? error.message : "Không thể thêm sản phẩm vào giỏ.";
@@ -252,16 +284,27 @@ export function useProductDetailController() {
     (id) => loadProduct(id),
     { immediate: true },
   );
+  watch(selectedSize, () => {
+    quantity.value = 1;
+    actionError.value = "";
+    addedToCart.value = false;
+  });
   watch(quantity, (value) => {
-    if (!Number.isInteger(value) || value < 1) quantity.value = 1;
+    if (!Number.isInteger(value) || value < 1) {
+      quantity.value = 1;
+    } else if (selectedSize.value && value > selectedSize.value.stock) {
+      quantity.value = Math.max(1, selectedSize.value.stock);
+    }
   });
 
   return {
     actionError,
     addProductToCart,
     addedToCart,
+    availableSizes,
     isLoading,
     loadError,
+    maxAddableQuantity,
     product,
     quantity,
     selectColor,

@@ -20,6 +20,12 @@ const imageUrl = computed(() => selectedColor.value?.images?.[0] ?? "");
 const imageKey = computed(
   () => `${props.product.id}-${selectedColorIndex.value}-${imageUrl.value}`,
 );
+const activeStock = computed(() => {
+  if (typeof selectedColor.value?.totalStock === "number") {
+    return selectedColor.value.totalStock;
+  }
+  return props.product.totalStock ?? 0;
+});
 
 function formatPrice(price) {
   return new Intl.NumberFormat("vi-VN", {
@@ -72,12 +78,13 @@ function formatPrice(price) {
           {{ formatPrice(product.originalPrice) }}
         </span>
       </div>
-      <div class="mt-4 flex min-h-6 items-center justify-between border-t border-slate-100 pt-3">
+      <div class="mt-4 flex min-h-6 items-center justify-between gap-2 border-t border-slate-100 pt-3">
         <div class="flex items-center gap-1.5">
           <button
             v-for="(color, index) in product.colors"
             :key="`${color.colorCode}-${index}`"
             type="button"
+            :title="`${color.colorName} (${color.totalStock ?? 0} đôi)`"
             :aria-label="`Chọn màu ${color.colorName}`"
             :aria-pressed="selectedColorIndex === index"
             class="size-[17px] rounded-full border transition"
@@ -86,7 +93,9 @@ function formatPrice(price) {
             @click="selectedColorIndex = index"
           />
         </div>
-        <span class="text-[10px] font-semibold text-slate-500">{{ product.totalStock }} còn hàng</span>
+        <span class="text-[10px] font-semibold text-slate-500">
+          {{ activeStock > 0 ? `${activeStock} còn hàng` : "Hết màu này" }}
+        </span>
       </div>
     </div>
   </article>
